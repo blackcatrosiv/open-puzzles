@@ -32,7 +32,7 @@ import { expressionHints } from "./hints.js";
   const defaultStats = () => ({ played: 0, wins: 0, streak: 0, maxStreak: 0, lastWin: null, dist: Array(MAX_ROWS).fill(0) });
   const game = read("game:" + TODAY, null) || { attempts: [], status: "playing", counted: false, discoveries: [] };
   const stats = read("stats", defaultStats());
-  let tokens = [], lastAddedRow = -1, toastTimer = null, countdownTimer = null, digitBuffer = "", digitTimer = null;
+  let tokens = [], lastAddedRow = -1, toastTimer = null, countdownTimer = null, digitBuffer = "", digitTimer = null, functionBuffer = "";
   const dateShift = (days) => {
     const d = new Date(`${TODAY}T12:00:00`);
     d.setDate(d.getDate() + days);
@@ -55,7 +55,7 @@ import { expressionHints } from "./hints.js";
     '<div class="numbers" id="advNumbers"></div><div class="advanced-ops" id="advOps"></div>',
     '<p class="advanced-note">√, ceil, and floor open a function. Build its contents, then close the parentheses. ! applies to the previous value.</p><div class="advanced-discoveries" id="advDiscoveries" aria-label="Techniques discovered"></div>',
     '<div class="actions"><button class="btn ghost" id="advUndo">Undo</button><button class="btn ghost" id="advClear">Clear</button><button class="btn primary" id="advSubmit">Submit</button></div>',
-    '<div class="kbd-hint">Keyboard: tile values, + − * / ^, parentheses · Backspace undo · Esc clear · Enter submit</div></section>',
+    '<div class="kbd-hint">Keyboard: tile values, + − * / ^, parentheses, sqrt, !, ceil, floor · Backspace undo · Esc clear · Enter submit</div></section>',
     '<section class="finished hidden" id="advFinished"><h2 id="advFinishedTitle"></h2><p id="advFinishedSub"></p><button class="btn primary" id="advResultsBtn">View results &amp; share</button></section>',
     '<div class="backdrop hidden" id="advHelp" role="dialog" aria-modal="true" aria-labelledby="advHelpTitle"><div class="modal">',
     '<button class="close-x" data-adv-close aria-label="Close">✕</button><h2 id="advHelpTitle">How to play Advanced</h2>',
@@ -311,8 +311,7 @@ import { expressionHints } from "./hints.js";
     if (!button || button.disabled) return;
     const type = button.dataset.t;
     if (type === "fn") {
-      push({ t: "fn", v: button.dataset.v });
-      push({ t: "lp" });
+      insertFunction(button.dataset.v);
     } else {
       push(type === "op" ? { t: "op", v: button.dataset.v } : type === "un" ? { t: "un", v: button.dataset.v } : { t: type });
     }
@@ -359,15 +358,41 @@ import { expressionHints } from "./hints.js";
     }
     digitTimer = setTimeout(() => flushDigits(true), 700);
   }
+  function insertFunction(operation) {
+    push({ t: "fn", v: operation });
+    push({ t: "lp" });
+  }
+  function handleFunctionShortcut(key) {
+    const shortcuts = ["sqrt", "ceil", "floor"];
+    const candidate = functionBuffer + key.toLowerCase();
+    if (shortcuts.includes(candidate)) {
+      functionBuffer = "";
+      insertFunction(candidate);
+      return true;
+    }
+    if (shortcuts.some((shortcut) => shortcut.startsWith(candidate))) {
+      functionBuffer = candidate;
+      return true;
+    }
+    functionBuffer = "";
+    if (["s", "c", "f"].includes(key.toLowerCase())) {
+      functionBuffer = key.toLowerCase();
+      return true;
+    }
+    return false;
+  }
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || $("advancedApp").classList.contains("hidden")) return;
     const modal = document.querySelector("#advancedApp .backdrop:not(.hidden)");
     if (modal) { if (event.key === "Escape") closeAdvancedModal(modal); return; }
     if (game.status !== "playing") return;
-    if (/^[0-9.]$/.test(event.key)) { digitBuffer += event.key; flushDigits(false); event.preventDefault(); return; }
+    if (/^[0-9.]$/.test(event.key)) { functionBuffer = ""; digitBuffer += event.key; flushDigits(false); event.preventDefault(); return; }
     if (digitBuffer) flushDigits(true);
+    if (event.key === "√") { functionBuffer = ""; insertFunction("sqrt"); event.preventDefault(); return; }
+    if (/^[a-z]$/i.test(event.key) && handleFunctionShortcut(event.key)) { event.preventDefault(); return; }
+    functionBuffer = "";
     const map = { "+": { t: "op", v: "+" }, "-": { t: "op", v: "-" }, "*": { t: "op", v: "*" }, x: { t: "op", v: "*" },
-      "/": { t: "op", v: "/" }, "^": { t: "op", v: "^" }, "(": { t: "lp" }, ")": { t: "rp" } };
+      "/": { t: "op", v: "/" }, "^": { t: "op", v: "^" }, "!": { t: "un", v: "fact" }, "(": { t: "lp" }, ")": { t: "rp" } };
     if (map[event.key]) { push(map[event.key]); event.preventDefault(); }
     else if (event.key === "Backspace") { if (tokens.length) tokens.pop(); renderBuilder(); event.preventDefault(); }
     else if (event.key === "Escape") { digitBuffer = ""; tokens = []; renderBuilder(); }
