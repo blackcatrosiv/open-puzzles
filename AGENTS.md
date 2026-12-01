@@ -17,3 +17,10 @@
 - Closeness tolerance is `max(10, round(target * 5%))`.
 - The live builder status deliberately does **not** reveal the expression's value before submission, because that would make the six tries meaningless. It only flags rule violations.
 - Share text uses one square per number used (🟩 exact, 🟨 close, 🟦 far; ⬛ unused can no longer occur since all four are required) plus the signed distance.
+
+## Operdle Advanced
+- `public/games/operdle/operdle-advanced-engine.js` is the isolated Advanced puzzle engine; it reuses the `"operand:" + YYYY-MM-DD` xmur3 → Mulberry32 seed without changing normal Operdle's recipe or RNG calls.
+- Advanced puzzles preserve the four-tile, six-try, positive-intermediate, and rare-target rules. Rational values use reduced BigInt fractions; generated solutions are evaluated against their targets before the puzzle is returned.
+- Advanced game saves use the separate `operand-advanced:v1:` prefix. Bump that version if its recipe or persisted game shape changes.
+- Advanced misses are binary (exact / not exact); its `hints:<date>` save tracks the three progressive clues separately from attempt counts.
+- Operdle Advanced offers up to three saved, puzzle-specific progressive hints.

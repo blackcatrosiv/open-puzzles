@@ -524,6 +524,7 @@ export function confetti() {
   // geometry is in the SVG's 640-unit viewBox with the pivot at (0, 0).
   const PUZZLES = [
     { id: "operdle", name: "Operdle", glyph: "±", color: "#c6f36b", live: true },
+    { id: "operdle-advanced", name: "Operdle Advanced", glyph: "√", color: "#a78bfa", live: true },
     { id: "mental-math", name: "Mental Math", glyph: "×", color: "#ff7a59", live: true, blurb: "One daily mental-math challenge. Start the clock when you are ready." },
     { id: "tbd-1", name: "TBD", glyph: "?", color: "#a78bfa", kicker: "Under construction", title: "Hard hats on", blurb: "Something clever is being bolted together back here. Mind the loose numbers on your way out." },
     { id: "tbd-2", name: "TBD", glyph: "?", color: "#38bdf8", kicker: "Still brewing", title: "Puzzle loading…", blurb: "…at roughly the speed of a kettle you're staring at. Check back soon." },
@@ -758,7 +759,8 @@ export function confetti() {
     const p = e.detail;
     activePuzzle = p.id;
     if (typeof window.gtag === "function") window.gtag("event", "select_puzzle", { puzzle_id: p.id });
-    document.querySelector(".app").classList.toggle("hidden", !p.live);
+    document.querySelector(".app").classList.toggle("hidden", p.id !== "operdle");
+    $("advancedApp").classList.toggle("hidden", p.id !== "operdle-advanced");
     $("soonPanel").classList.toggle("hidden", !!p.live);
     if (p.live) return;
     const card = $("soonCard");

@@ -17,9 +17,13 @@ Each day everyone gets the same four small numbers (2–12; 2–6 can repeat any
 - **Shareable emoji grid**, along with stats, streaks, a solve distribution, and a countdown to the next puzzle.
 - **Progress saved in `localStorage`**, so a refresh doesn't lose today's game.
 
+## Operdle Advanced
+
+Choose **Operdle Advanced** on the puzzle wheel for a harder daily numbers puzzle. It starts from Operdle's seeded four-tile draws and keeps its six tries, positive-intermediate rule, and rare-target selection, while adding powers, exact square roots, factorials (1–7), ceiling, and floor. Square roots and rounding functions open as `√( )`, `ceil( )`, and `floor( )` in the builder. A tile may shift by a quarter, and division and targets use exact fractions. Feedback is an exact match or not—there is no close range or distance hint. Three progressive hints are available for each daily Advanced puzzle. New techniques earn collectible badges, with a special Eureka celebration when they lead to a solve.
+
 ## Mental Math
 
-WIP: Everyday everyone gets the same mental math problems, seperated into three categories (hard computation, "gimmicky" computation, and manual entry (Sundays)) Players are scored on how fast they solve the question, irrespective of accuracy. 
+Mental Math offers a different seeded daily calculation each day, with varied multi-step arithmetic, multiplication shortcuts, squares, percentages, and a curated Sunday challenge. The clock starts when you begin and stops when you enter the correct answer.
 
 ## Features
 

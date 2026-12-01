@@ -1,0 +1,26 @@
+.advanced-app { --accent: #c4b5fd; --accent-ink: #1b1234; }
+.advanced-app .logo { font-size: clamp(20px, 6vw, 27px); }
+.advanced-app .target { color: var(--accent); font-size: clamp(42px, 12vw, 68px); overflow-wrap: anywhere; }
+.advanced-app .tile:not(.used) { border-color: rgba(167, 139, 250, .3); }
+.advanced-app .row.miss { border-color: rgba(56, 189, 248, .25); }
+.advanced-app .row.miss .badge { background: rgba(56, 189, 248, .1); color: var(--far); border-color: rgba(56, 189, 248, .25); }
+.advanced-app .formula-tokens .chip { border-color: rgba(167, 139, 250, .4); }
+.advanced-ops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.advanced-ops .op { min-width: 0; padding: 0 3px; font-size: 15px; }
+.advanced-ops .advanced-unary { font-size: 12px; }
+.advanced-note { margin: 0; color: var(--dim); text-align: center; font-size: 11px; line-height: 1.45; }
+.advanced-discoveries { display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; }
+.advanced-discoveries:empty { display: none; }
+.advanced-badge { padding: 5px 8px; border: 1px solid rgba(167, 139, 250, .32); border-radius: 999px; background: rgba(167, 139, 250, .09); color: #d7ccff; font: 700 10px var(--mono); letter-spacing: .04em; }
+.advanced-solution { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); color: var(--muted); font: 600 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+.advanced-solution b { display: block; color: var(--accent); margin-bottom: 5px; font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.advanced-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; text-align: center; }
+.advanced-stats div { padding: 12px 6px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+.advanced-stats b { display: block; font: 700 22px var(--mono); }
+.advanced-stats span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.advanced-share { white-space: pre-wrap; overflow-wrap: anywhere; }
+.advanced-app .kbd-hint { line-height: 1.6; }
+@media (max-width: 420px) {
+  .advanced-ops { gap: 5px; }
+  .advanced-ops .op { height: 44px; }
+}

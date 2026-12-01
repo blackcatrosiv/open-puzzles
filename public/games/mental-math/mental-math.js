@@ -28,28 +28,54 @@ import { confetti } from "../operdle/operdle.js";
     };
   }
   const int = (r, min, max) => min + Math.floor(r() * (max - min + 1));
-  function hardProblem(date) {
+  function mixedProblem(date) {
     const r = rngFor("mental-math:hard:v1:" + date);
-    const type = Math.floor(r() * 4);
-    let a, b, c, prompt, answer;
+    const type = Math.floor(r() * 9);
+    let a, b, c, d, e, prompt, answer, title;
     if (type === 0) {
       a = int(r, 34, 89); b = int(r, 14, 28); c = int(r, 150, 599);
       prompt = "Calculate mentally: " + a + " × " + b + " + " + c; answer = a * b + c;
+      title = "Multiply and add";
     } else if (type === 1) {
       a = int(r, 48, 89); b = int(r, 16, 29); c = int(r, 150, 650);
       prompt = "Calculate mentally: " + a + " × " + b + " − " + c; answer = a * b - c;
+      title = "Multiply and subtract";
     } else if (type === 2) {
       a = int(r, 320, 789); b = int(r, 210, 689); c = int(r, 110, 399);
       prompt = "Calculate mentally: " + a + " + " + b + " − " + c; answer = a + b - c;
+      title = "Add and subtract";
     } else {
-      a = int(r, 24, 79); b = int(r, 16, 39); c = int(r, 12, 29);
-      prompt = "Calculate mentally: (" + a + " + " + b + ") × " + c; answer = (a + b) * c;
+      if (type === 3) {
+        a = int(r, 24, 79); b = int(r, 16, 39); c = int(r, 12, 29);
+        prompt = "Calculate mentally: (" + a + " + " + b + ") × " + c; answer = (a + b) * c;
+        title = "Group and multiply";
+      } else if (type === 4) {
+        a = int(r, 18, 59); b = int(r, 12, 29); c = int(r, 24, 79); d = int(r, 11, 24);
+        prompt = "Calculate mentally: " + a + " × " + b + " + " + c + " × " + d;
+        answer = a * b + c * d; title = "Split the products";
+      } else if (type === 5) {
+        a = int(r, 25, 89); d = int(r, 2, 9); b = d * int(r, 12, 35); c = int(r, 100, 600);
+        prompt = "Calculate mentally: " + a + " × " + b + " ÷ " + d + " + " + c;
+        answer = a * b / d + c; title = "Multiply and divide";
+      } else if (type === 6) {
+        a = int(r, 8, 40) * 25; b = int(r, 3, 12) * 4;
+        prompt = "Calculate " + b + "% of " + a + " mentally.";
+        answer = a * b / 100; title = "Percent of a number";
+      } else if (type === 7) {
+        a = int(r, 40, 89); b = int(r, 10, 39); c = int(r, 100, 900);
+        prompt = "Calculate mentally: " + a + "² − " + b + "² + " + c;
+        answer = a * a - b * b + c; title = "Squares and sums";
+      } else {
+        a = int(r, 30, 79); b = int(r, 12, 35); c = int(r, 20, 59); d = int(r, 14, 39); e = int(r, 100, 500);
+        prompt = "Calculate mentally: " + a + " × " + b + " + " + c + " × " + d + " − " + e;
+        answer = a * b + c * d - e; title = "Two products and a difference";
+      }
     }
-    return { id: "hard-" + date, title: "Just Hard", prompt, answer, explanation: null };
+    return { id: "hard-" + date, title, prompt, answer, explanation: null };
   }
   function cleverProblem(date) {
     const r = rngFor("mental-math:clever:v1:" + date);
-    const type = Math.floor(r() * 5);
+    const type = Math.floor(r() * 10);
     let n, x, y, a, b, base, prompt, answer, title, explanation;
     if (type === 0) {
       n = int(r, 1, 8) * 10 + 5; prompt = "What is " + n + "²?"; answer = n * n;
@@ -64,9 +90,25 @@ import { confetti } from "../operdle/operdle.js";
     } else if (type === 3) {
       n = int(r, 16, 48); prompt = "Calculate " + n + " × 25 mentally."; answer = n * 25;
       title = "Quarter hundreds"; explanation = "Multiplying by 25 is the same as multiplying by 100, then dividing by 4.";
-    } else {
+    } else if (type === 4) {
       n = int(r, 160, 360); base = Math.floor(n / 20) * 20; prompt = "What is 15% of " + base + "?"; answer = base * 0.15;
       title = "Percent split"; explanation = "15% is 10% plus 5%: find one tenth, then add half of that.";
+    } else if (type === 5) {
+      n = int(r, 35, 199); prompt = "Calculate " + n + " × 9 mentally."; answer = n * 9;
+      title = "The nines"; explanation = "Multiply by 10, then subtract the original number.";
+    } else if (type === 6) {
+      n = int(r, 12, 89); prompt = "Calculate " + n + " × 99 mentally."; answer = n * 99;
+      title = "One less than a hundred"; explanation = "Multiply by 100, then subtract the original number.";
+    } else if (type === 7) {
+      n = int(r, 12, 89); prompt = "Calculate " + n + " × 101 mentally."; answer = n * 101;
+      title = "One more than a hundred"; explanation = "Multiply by 100, then add the original number.";
+    } else if (type === 8) {
+      n = int(r, 24, 89); prompt = "Calculate " + n + " × " + (n + 1) + " mentally."; answer = n * (n + 1);
+      title = "Consecutive numbers"; explanation = "The product of consecutive numbers is n² + n; square the first number and add it.";
+    } else {
+      n = int(r, 8, 40) * 25; base = int(r, 3, 12) * 4;
+      prompt = "What is " + base + "% of " + n + "?"; answer = n * base / 100;
+      title = "Quick percentages"; explanation = "Split the percentage into friendly parts, such as 20% + 4% or 10% + 10% + 4%.";
     }
     return { id: "clever-" + date, title, prompt, answer, explanation };
   }
@@ -80,12 +122,13 @@ import { confetti } from "../operdle/operdle.js";
       return { id: "curated-" + (item.id || week) + "-" + date, title: item.title || "Sunday selection",
         prompt: item.prompt, answer: Number(item.answer), explanation: item.explanation || null };
     }
-    return [1, 3, 5].includes(day) ? hardProblem(date) : cleverProblem(date);
+    return [1, 3, 5].includes(day) ? mixedProblem(date) : cleverProblem(date);
   }
   function readGame(date) {
     try {
       const value = JSON.parse(localStorage.getItem(STORE + date) || "null");
       if (!value || value.date !== date || !value.problem || !["playing", "complete"].includes(value.status)) return null;
+      if (value.problem.title === "Just Hard") value.problem.title = "Daily challenge";
       return value;
     } catch (_) { return null; }
   }
